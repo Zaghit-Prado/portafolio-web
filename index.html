@@ -99,6 +99,30 @@
   .card-body .note{margin-top:auto;font-size:13px;font-weight:600;color:var(--muted)}
   .card[hidden]{display:none}
 
+  /* App POS móvil */
+  .pos{background:var(--lavender);padding:70px 0 60px;margin:20px 0 50px}
+  .pos-inner{max-width:1240px;margin:0 auto;padding:0 24px}
+  .pos-head{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:end;margin-bottom:34px}
+  .pos-head .eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--purple-dark)}
+  .pos-head h2{font-size:clamp(38px,5.5vw,72px);color:var(--purple);line-height:1;margin:6px 0 0}
+  .pos-head p{color:var(--ink);font-size:15.5px;margin-bottom:12px}
+  .pos-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+  .pos-tabs button{font-family:inherit;font-size:13px;font-weight:600;border:1.5px solid var(--purple);background:#fff;color:var(--purple-dark);
+    padding:8px 16px;border-radius:999px;cursor:pointer}
+  .pos-tabs button:hover{background:var(--lavender-2)}
+  .pos-tabs button.active{background:var(--purple);color:#fff}
+  .phone[hidden]{display:none}
+  .swipe{font-size:13px;font-weight:600;color:var(--purple-dark);margin:-14px 0 12px;text-align:right}
+  .phones{display:flex;gap:26px;overflow-x:auto;padding:6px 4px 18px;scroll-snap-type:x mandatory}
+  .phone{flex:0 0 220px;scroll-snap-align:start;text-align:center}
+  .phone .frame{background:#111;border-radius:30px;padding:9px;box-shadow:0 14px 34px rgba(40,30,90,.25)}
+  .phone .frame img{border-radius:22px;width:100%;aspect-ratio:540/1033;object-fit:cover}
+  .phone b{display:block;margin-top:14px;font-size:15px}
+  .phone small{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
+  .pos .tags{margin-top:4px}
+  .pos .tags span{background:#fff}
+  @media (max-width:900px){ .pos-head{grid-template-columns:1fr} .phone{flex-basis:190px} }
+
   /* Contacto */
   footer{padding:60px 24px 50px;text-align:center}
   footer .mail{font-size:clamp(20px,2.4vw,28px);font-weight:500;text-decoration:none}
@@ -119,7 +143,7 @@
     .nav{padding:14px 16px}
     .nav ul{gap:14px}
     .nav ul a{font-size:11px;letter-spacing:.04em}
-    .nav ul li:nth-child(2){display:none}
+    .nav ul li:nth-child(3){display:none}
     .cats-inner{grid-template-columns:repeat(2,1fr)}
     .cat{padding:22px 8px}
     .cat strong{font-size:20px}
@@ -135,6 +159,7 @@
   <nav class="nav">
     <a class="brand" href="#inicio">Zaghit Prado</a>
     <ul>
+      <li><a href="#app-pos">App POS</a></li>
       <li><a href="#proyectos">Proyectos</a></li>
       <li><a href="#sobre-mi">Sobre mí</a></li>
       <li><a href="#contacto">Contacto</a></li>
@@ -186,6 +211,8 @@
     <div class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/laravel/laravel-original.svg" alt=""><span>Laravel</span></div>
     <div class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt=""><span>JavaScript</span></div>
     <div class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/typescript/typescript-original.svg" alt=""><span>TypeScript</span></div>
+    <div class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/csharp/csharp-original.svg" alt=""><span>C#</span></div>
+    <div class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/dotnetcore/dotnetcore-original.svg" alt=""><span>.NET MAUI</span></div>
     <div class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jquery/jquery-original.svg" alt=""><span>jQuery</span></div>
     <div class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt=""><span>React</span></div>
     <div class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nextjs/nextjs-original.svg" alt=""><span>Next.js</span></div>
@@ -198,6 +225,47 @@
     <div class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/github/github-original.svg" alt=""><span>GitHub</span></div>
     <div class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/linux/linux-original.svg" alt=""><span>Linux</span></div>
     <div class="logo"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt=""><span>AWS</span></div>
+  </div>
+</section>
+
+<section class="pos" id="app-pos">
+  <div class="pos-inner">
+    <div class="pos-head">
+      <div>
+        <span class="eyebrow">Proyecto destacado · App móvil</span>
+        <h2>MiFactura POS Móvil</h2>
+      </div>
+      <div>
+        <p>Aplicación Android del sistema mifactura.shop, desarrollada con .NET MAUI y C#. Conecta con el Back-office SaaS para gestionar un negocio desde el celular: venta en 3 pasos, venta rápida y escáner de códigos, pedidos de lavandería por etapas, inventario valorizado, cajas, reportes y configuración por perfiles.</p>
+        <div class="tags"><span>.NET MAUI</span><span>C# · .NET 9</span><span>Android</span><span>API REST · PHP</span><span>MySQL</span><span>Multi-Tenant</span></div>
+      </div>
+    </div>
+    <div class="pos-tabs" role="tablist" aria-label="Módulos de la app">
+      <button class="active" data-g="all">Todas (14)</button>
+      <button data-g="inicio">Inicio y navegación</button>
+      <button data-g="venta">Venta en 3 pasos</button>
+      <button data-g="mas">Más formas de vender</button>
+      <button data-g="lav">Lavandería</button>
+      <button data-g="inv">Inventario y caja</button>
+      <button data-g="rep">Reportes y ajustes</button>
+    </div>
+    <p class="swipe">Desliza para ver más pantallas →</p>
+    <div class="phones">
+      <figure class="phone" data-g="inicio"><div class="frame"><img src="img/pos/inicio.jpg" alt="Inicio con balance neto" loading="lazy"></div><b>Inicio</b><small>Balance neto, ingresos, gastos y atajos</small></figure>
+      <figure class="phone" data-g="inicio"><div class="frame"><img src="img/pos/menu.jpg" alt="Menú lateral de módulos" loading="lazy"></div><b>Menú de módulos</b><small>POS Terminal y módulos según el perfil</small></figure>
+      <figure class="phone" data-g="venta"><div class="frame"><img src="img/pos/catalogo.jpg" alt="Catálogo del punto de venta" loading="lazy"></div><b>1 · Catálogo</b><small>Productos y servicios con stock por sucursal</small></figure>
+      <figure class="phone" data-g="venta"><div class="frame"><img src="img/pos/carrito.jpg" alt="Carrito de la venta" loading="lazy"></div><b>Carrito</b><small>Cantidades, promociones, descuentos y lotes</small></figure>
+      <figure class="phone" data-g="venta"><div class="frame"><img src="img/pos/datos-venta.jpg" alt="Paso 2: datos de la venta" loading="lazy"></div><b>2 · Datos de venta</b><small>Revisión de ítems y datos del cliente</small></figure>
+      <figure class="phone" data-g="venta"><div class="frame"><img src="img/pos/pago.jpg" alt="Paso 3: pago y confirmación" loading="lazy"></div><b>3 · Pago</b><small>Comprobante, monto recibido y vuelto</small></figure>
+      <figure class="phone" data-g="mas"><div class="frame"><img src="img/pos/venta-rapida.jpg" alt="Venta rápida" loading="lazy"></div><b>Venta rápida</b><small>Módulo express para vender en segundos</small></figure>
+      <figure class="phone" data-g="mas"><div class="frame"><img src="img/pos/escaner.jpg" alt="Escáner de códigos" loading="lazy"></div><b>Escáner</b><small>Lector Bluetooth/USB o cámara del celular</small></figure>
+      <figure class="phone" data-g="mas"><div class="frame"><img src="img/pos/ventas.jpg" alt="Listado de ventas" loading="lazy"></div><b>Listado de ventas</b><small>Totales, ticket promedio, estado de pago y exportación</small></figure>
+      <figure class="phone" data-g="lav"><div class="frame"><img src="img/pos/pedidos.jpg" alt="Estado de pedidos de lavandería" loading="lazy"></div><b>Estado de pedidos</b><small>Pendientes, en proceso y listos, con evidencia</small></figure>
+      <figure class="phone" data-g="inv"><div class="frame"><img src="img/pos/inventario.jpg" alt="Inventario valorizado" loading="lazy"></div><b>Mi inventario</b><small>Valor del inventario, stock bajo y trazabilidad</small></figure>
+      <figure class="phone" data-g="inv"><div class="frame"><img src="img/pos/cajas.jpg" alt="Gestión de cajas" loading="lazy"></div><b>Gestión de cajas</b><small>Apertura, arqueo y saldos por sucursal</small></figure>
+      <figure class="phone" data-g="rep"><div class="frame"><img src="img/pos/reportes.jpg" alt="Panel de reportes" loading="lazy"></div><b>Panel de reportes</b><small>Ventas, compras e inventarios exportables</small></figure>
+      <figure class="phone" data-g="rep"><div class="frame"><img src="img/pos/configuracion.jpg" alt="Configuraciones globales" loading="lazy"></div><b>Configuración global</b><small>Módulos, CRUDs y permisos por perfil</small></figure>
+    </div>
   </div>
 </section>
 
@@ -364,6 +432,21 @@
 </footer>
 
 <script>
+  const posTabs = document.querySelectorAll('.pos-tabs button');
+  const phones = document.querySelectorAll('.phone');
+  const phonesRow = document.querySelector('.phones');
+  posTabs.forEach(t => t.addEventListener('click', () => {
+    const g = t.dataset.g;
+    posTabs.forEach(b => b.classList.toggle('active', b === t));
+    phones.forEach(p => p.hidden = g !== 'all' && p.dataset.g !== g);
+    phonesRow.scrollLeft = 0;
+    updateSwipe();
+  }));
+  const swipe = document.querySelector('.swipe');
+  function updateSwipe(){ swipe.style.visibility = phonesRow.scrollWidth > phonesRow.clientWidth + 4 ? 'visible' : 'hidden'; }
+  window.addEventListener('resize', updateSwipe);
+  window.addEventListener('load', updateSwipe);
+
   const cats = document.querySelectorAll('.cat');
   const cards = document.querySelectorAll('.card');
   const label = document.getElementById('filtro-label');
