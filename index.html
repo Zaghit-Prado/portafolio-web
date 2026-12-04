@@ -88,6 +88,12 @@
     background:linear-gradient(135deg,var(--purple),#a48bff);color:#fff;text-align:center;padding:20px}
   .placeholder b{font-size:clamp(20px,2.4vw,30px)}
   .placeholder small{opacity:.85;font-weight:500}
+  .gallery{display:flex;gap:10px;padding:14px 24px 0;overflow-x:auto}
+  .gallery button{flex:0 0 150px;border:2px solid transparent;background:none;padding:0;cursor:pointer;border-radius:6px;
+    font-family:inherit;text-align:left;opacity:.75;transition:opacity .2s,border-color .2s}
+  .gallery button img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:4px}
+  .gallery button span{display:block;font-size:12px;font-weight:600;color:var(--muted);padding:4px 2px 2px}
+  .gallery button:hover,.gallery button.active{opacity:1;border-color:var(--purple)}
   .card-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
   .card-body h3{font-size:22px;line-height:1.2}
   .card-body p{color:var(--muted);font-size:15px}
@@ -289,6 +295,26 @@
       </div>
     </article>
 
+    <article class="card featured" data-cat="corporativo">
+      <a class="shot" href="https://arandaresearch.com" target="_blank" rel="noopener">
+        <img class="gallery-main" src="img/proyectos/aranda/inicio.jpg" alt="Aranda Research: inicio" loading="lazy">
+        <span class="hint">Para ver el proyecto completo haz clic aquí</span>
+      </a>
+      <div class="gallery" aria-label="Pantallas de Aranda Research">
+        <button class="active" data-src="img/proyectos/aranda/inicio.jpg" data-alt="Aranda Research: inicio"><img src="img/proyectos/aranda/inicio.jpg" alt="" loading="lazy"><span>Inicio</span></button>
+        <button data-src="img/proyectos/aranda/programas.jpg" data-alt="Aranda Research: programas"><img src="img/proyectos/aranda/programas.jpg" alt="" loading="lazy"><span>Programas</span></button>
+        <button data-src="img/proyectos/aranda/detalle.jpg" data-alt="Aranda Research: detalle del curso"><img src="img/proyectos/aranda/detalle.jpg" alt="" loading="lazy"><span>Detalle del curso</span></button>
+        <button data-src="img/proyectos/aranda/alumnos-cursos.jpg" data-alt="Aula virtual: cursos del alumno"><img src="img/proyectos/aranda/alumnos-cursos.jpg" alt="" loading="lazy"><span>Aula virtual · Mis cursos</span></button>
+        <button data-src="img/proyectos/aranda/alumnos-curso.jpg" data-alt="Aula virtual: contenido del curso"><img src="img/proyectos/aranda/alumnos-curso.jpg" alt="" loading="lazy"><span>Aula virtual · Curso</span></button>
+      </div>
+      <div class="card-body">
+        <h3>Aranda Research — Plataforma de cursos online</h3>
+        <p>Sitio de un instituto técnico de energía con tienda de cursos y aula virtual. Los visitantes filtran programas por categoría y valoración, ven el detalle de cada curso con precio en USD y su equivalente en soles, y compran desde el carrito. Los alumnos acceden a un aula virtual con sus cursos y libros, la ruta de aprendizaje por módulos, anuncios, calendario, cuestionarios, mensajes y pedidos.</p>
+        <div class="tags"><span>PHP</span><span>MySQL</span><span>jQuery / AJAX</span><span>Carrito de compras</span><span>Aula virtual</span><span>APIs</span></div>
+        <a class="btn" href="https://arandaresearch.com" target="_blank" rel="noopener">Visitar sitio</a>
+      </div>
+    </article>
+
     <article class="card" data-cat="corporativo">
       <a class="shot" href="https://llikainmuebles.com" target="_blank" rel="noopener">
         <img src="img/proyectos/llika.jpg" alt="Vista previa de Llika Inmuebles" loading="lazy">
@@ -302,18 +328,6 @@
       </div>
     </article>
 
-    <article class="card" data-cat="corporativo">
-      <a class="shot" href="https://arandaresearch.com" target="_blank" rel="noopener">
-        <img src="img/proyectos/aranda.jpg" alt="Vista previa de Aranda Research" loading="lazy">
-        <span class="hint">Para ver el proyecto completo haz clic aquí</span>
-      </a>
-      <div class="card-body">
-        <h3>Aranda Research</h3>
-        <p>Sitio de instituto técnico de energía con catálogo de programas, carrito y acceso para alumnos.</p>
-        <div class="tags"><span>PHP</span><span>jQuery</span><span>MySQL</span><span>APIs</span></div>
-        <a class="btn" href="https://arandaresearch.com" target="_blank" rel="noopener">Visitar sitio</a>
-      </div>
-    </article>
 
     <article class="card" data-cat="corporativo">
       <a class="shot" href="https://minconesport.pe" target="_blank" rel="noopener">
@@ -432,6 +446,14 @@
 </footer>
 
 <script>
+  document.querySelectorAll('.gallery').forEach(g => {
+    const main = g.closest('.card').querySelector('.gallery-main');
+    g.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      main.src = b.dataset.src; main.alt = b.dataset.alt;
+      g.querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+    }));
+  });
+
   const posTabs = document.querySelectorAll('.pos-tabs button');
   const phones = document.querySelectorAll('.phone');
   const phonesRow = document.querySelector('.phones');
